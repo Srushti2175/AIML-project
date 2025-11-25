@@ -31,14 +31,11 @@ ENV/
 *.ipynb_checkpoints
 
 # Models and Data
-
-*.pkl
 *.h5
 *.joblib
 *.pth
 *.pt
 *.hdf5
-forestfires.csv
 
 # IDE
 .vscode/
@@ -48,7 +45,6 @@ forestfires.csv
 *~
 .DS_Store
 
-# Streamlit
 
 # Logs
 *.log
