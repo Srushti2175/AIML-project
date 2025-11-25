@@ -31,7 +31,7 @@ ENV/
 *.ipynb_checkpoints
 
 # Models and Data
-models/
+
 *.pkl
 *.h5
 *.joblib
@@ -49,7 +49,6 @@ forestfires.csv
 .DS_Store
 
 # Streamlit
-.streamlit/
 
 # Logs
 *.log
