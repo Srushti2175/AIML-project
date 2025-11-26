@@ -211,12 +211,9 @@ df = pd.read_csv('predictions_log.csv')
 
 ---
 
-## 🎨 Theming & Styling
+## 🎨 Styling Notes
 
-The dashboard inherits the theme from your main app:
-- Light/Dark mode support
-- Consistent color scheme
-- Responsive layout
+The dashboard follows Streamlit's active theme automatically and keeps a consistent color scheme without any manual toggle. Layouts remain responsive across screen sizes.
 
 ### Custom Colors
 

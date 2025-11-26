@@ -31,16 +31,9 @@ except Exception as e:
     st.error(f"Error importing dashboard: {str(e)}")
     render_dashboard_page = None
 
-# Initialize theme in session state
-if 'theme' not in st.session_state:
-    st.session_state.theme = 'light'
-
-# Get current theme
-current_theme = st.session_state.get('theme', 'light')
-
-# Custom CSS for better styling with theme support
-# This CSS adapts to both light and dark themes
-st.markdown(f"""
+# Custom CSS for better styling
+# This CSS adapts to Streamlit's default theme
+st.markdown("""
     <style>
     /* Main Header - works in both themes */
     .main-header {{
@@ -88,28 +81,6 @@ st.markdown(f"""
         box-shadow: 0 2px 4px rgba(0,0,0,0.3);
     }}
     
-    /* Force theme via class */
-    .theme-light .prediction-box {{
-        background-color: #f0f2f6 !important;
-    }}
-    
-    .theme-light .metric-card {{
-        background-color: white !important;
-    }}
-    
-    .theme-dark .prediction-box {{
-        background-color: #1e1e1e !important;
-    }}
-    
-    .theme-dark .metric-card {{
-        background-color: #262730 !important;
-    }}
-    
-    /* Apply theme class to body */
-    body.theme-{current_theme} {{
-        /* Theme applied */
-    }}
-    
     /* Smooth transitions */
     .prediction-box, .metric-card {{
         transition: background-color 0.3s ease, color 0.3s ease;
@@ -151,29 +122,6 @@ except Exception as e:
     st.session_state.predictor = None
     st.session_state.models_loaded = False
 
-# Apply theme to page via JavaScript
-current_theme = st.session_state.get('theme', 'light')
-st.markdown(f"""
-<script>
-(function() {{
-    // Apply theme class to body and html
-    document.documentElement.setAttribute('data-theme', '{current_theme}');
-    document.documentElement.className = 'theme-{current_theme}';
-    if (document.body) {{
-        document.body.setAttribute('data-theme', '{current_theme}');
-        document.body.className = 'theme-{current_theme}';
-    }}
-    
-    // Also try to apply to Streamlit's main container
-    const appContainer = document.querySelector('.stApp');
-    if (appContainer) {{
-        appContainer.setAttribute('data-theme', '{current_theme}');
-        appContainer.className = 'stApp theme-{current_theme}';
-    }}
-}})();
-</script>
-""", unsafe_allow_html=True)
-
 # Header - Always show this
 try:
     st.markdown('<h1 class="main-header">🔥 Forest Fire Prediction System</h1>', unsafe_allow_html=True)
@@ -185,37 +133,6 @@ except Exception as e:
 # Sidebar - Always show this
 try:
     with st.sidebar:
-        # Theme Toggle
-        st.header("🎨 Theme")
-        
-        # Theme selector with visual feedback
-        current_theme = st.session_state.get('theme', 'light')
-        theme_options = ["🌞 Light Mode", "🌙 Dark Mode"]
-        current_index = 0 if current_theme == 'light' else 1
-        
-        theme_choice = st.selectbox(
-            "Select Theme:",
-            theme_options,
-            index=current_index,
-            key="theme_selector"
-        )
-        
-        # Update theme based on selection
-        new_theme = 'light' if 'Light' in theme_choice else 'dark'
-        if new_theme != current_theme:
-            st.session_state.theme = new_theme
-            st.rerun()  # Rerun to apply theme changes
-        
-        # Show current theme status
-        if new_theme == 'light':
-            st.success("🌞 Light mode active")
-        else:
-            st.info("🌙 Dark mode active")
-        
-        st.caption("💡 Theme changes apply immediately")
-        
-        st.markdown("---")
-        
         st.header("📋 Navigation")
         page = st.radio(
             "Choose a page:",

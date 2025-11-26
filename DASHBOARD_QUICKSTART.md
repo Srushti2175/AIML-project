@@ -152,7 +152,7 @@ your-project/
 ✅ **CSV Upload** for custom data analysis  
 ✅ **Placeholder Data** pre-loaded for demo  
 ✅ **Responsive Design** adapts to screen size  
-✅ **Theme Support** works with light/dark modes  
+✅ **Consistent Styling** with polished cards  
 ✅ **Production Ready** clean, well-documented code  
 
 ---

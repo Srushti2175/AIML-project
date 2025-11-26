@@ -63,7 +63,6 @@ Then click **"📊 Dashboard"** in the sidebar.
 ✅ **CSV Upload** for custom data  
 ✅ **100 Sample Predictions** pre-loaded  
 ✅ **Professional UI** - Clean & modern  
-✅ **Light/Dark Theme** support  
 ✅ **Responsive Design** - Works on any screen  
 ✅ **Export Charts** as images  
 
